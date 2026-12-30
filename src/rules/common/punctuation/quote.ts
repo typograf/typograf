@@ -31,6 +31,11 @@ class Quote {
             return text;
         }
 
+        // A stray space before the closing quote in "Why? ". makes it look like an opener.
+        if (count['"'] > 1) {
+            text = text.replace(/((?:^|[\s[(])"(?!\s)[^"\r\n]*[?!…])[ \u00A0\u202F]+"(?=[.,;:!?]?(?:\s|$))/g, '$1"');
+        }
+
         const originalSettings = params.settings;
         const isEqualQuotes = params.settings.left[0] === params.settings.right[0];
         // For SW, FI
